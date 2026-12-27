@@ -1,59 +1,164 @@
-# Dependencies
-node_modules/
-.venv/
-venv/
-env/
+# ==============================================================================
+# Lerna Monorepo — Unified Security-First .gitignore
+# ==============================================================================
 
-# Environment and Secrets
+# --- Environment Variables & Secrets (NEVER commit real credentials) ---
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+!**/.env.template
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+id_rsa
+id_rsa.pub
+id_dsa
+id_ed25519
+id_ed25519.pub
+.secrets/
+secrets/
+*service-account*.json
+*credentials*.json
+*client_secret*.json
+.npmrc
+.pypirc
+.netrc
 
-# Python caches
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Build artifacts
-dist/
-build/
-*.egg-info/
-.turbo/
-.parcel-cache/
-
-# IDE & OS
-.idea/
-.vscode/
-*.swp
-*.swo
-.DS_Store
-Thumbs.db
-
-# Large Archives
-*.zip
-*.tar.gz
-*.tar.bz2
-
-# Local test outputs & temporary audio
+# --- Local Databases, Vector Stores & Runtime Data ---
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+apps/core/data/
+apps/core/ai-service/data/chroma/**
+!apps/core/ai-service/data/chroma/.gitkeep
+apps/core/ai-service/data/chromadb/**
+!apps/core/ai-service/data/chromadb/.gitkeep
+apps/core/ai-service/data/uploads/**
+!apps/core/ai-service/data/uploads/.gitkeep
+apps/core/ai-service/data/artifacts/**
+!apps/core/ai-service/data/artifacts/.gitkeep
+services/assignment-assessment/data/*.db*
+services/assignment-assessment/data/storage/
+services/voice/data/audio/
 data/audio/*
 !data/audio/.gitkeep
 
-# Runtime vector DB (chroma.sqlite3 is ~44MB — GitHub web upload rejects >25MB).
-# Directories are kept via .gitkeep. Local files on your machine are not deleted.
-ai-service/data/chroma/**
-!ai-service/data/chroma/.gitkeep
-ai-service/data/chromadb/**
-!ai-service/data/chromadb/.gitkeep
-ai-service/data/uploads/**
-!ai-service/data/uploads/.gitkeep
-ai-service/data/artifacts/**
-!ai-service/data/artifacts/.gitkeep
+# --- Temporary Audio / Media Outputs ---
+*.wav
+*.pcm
+*.mp3
+*.ogg
+*.m4a
 
-# HuggingFace / torch caches if created locally
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.tox/
+.nox/
+
+# --- Node.js / Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.yarn/
+.next/
+.nuxt/
+.vite/
+.parcel-cache/
+.turbo/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# --- Build & Packaging Artifacts ---
+dist/
+build/
+out/
+coverage/
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.rar
+*.7z
+
+# --- ML / Model Caches ---
 .cache/
-ai-service/.cache/
+**/.cache/
+huggingface/
+sentence-transformers/
+
+# --- Logs & Runtime Files ---
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# --- IDEs & Editors ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# --- Operating System Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
